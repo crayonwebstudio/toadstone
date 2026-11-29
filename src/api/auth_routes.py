@@ -88,7 +88,7 @@ def create_blueprint(flags, helpers):
             if app_source == 'workshop':
                 redirect_url = os.getenv('WORKSHOP_APP_URL', 'https://workshop.toadstone.com')
             else:
-                redirect_url = url_for('login_page')
+                redirect_url = url_for('auth_routes.login_page')
 
         return render_template('verification_result.html',
                              success=success,

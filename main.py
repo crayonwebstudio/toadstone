@@ -252,7 +252,7 @@ def login_required(f):
             # Not in local mode and not logged in
             if request.path.startswith('/api/'):
                 return jsonify({'success': False, 'error': 'Authentication required'}), 401
-            return redirect(url_for('login_page'))
+            return redirect(url_for('auth_routes.login_page'))
         return f(*args, **kwargs)
     return decorated_function
 
@@ -530,7 +530,7 @@ def index(crawl_id=None, tab=None):
         # user lands back on it after signing in
         if request.path != '/' or request.query_string:
             session['next_path'] = request.full_path
-        return redirect(url_for('login_page'))
+        return redirect(url_for('auth_routes.login_page'))
 
     next_path = session.pop('next_path', None)
     if next_path and next_path.startswith('/') and not next_path.startswith('//'):
